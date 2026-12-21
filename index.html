@@ -1246,6 +1246,11 @@
         .director-card h3 { font-size:24px; letter-spacing:-.04em; color:#183d4b; margin:5px 0; }
         .director-card p { color:#65818b; font-size:12px; }
     </style>
+    <style>
+        #bottomNav .nav-item { flex: 1 1 0; min-width: 0; padding-inline: 2px; }
+        #bottomNav .nav-label { letter-spacing: 0; white-space: nowrap; }
+        #bottomNav .nav-game { color: inherit; text-decoration: none; }
+    </style>
 </head>
 <body>
     <div class="santa-loader" id="santaLoader" role="status" aria-label="Загрузка сайта">
@@ -1558,6 +1563,10 @@
             <span class="nav-icon">▦</span>
             <span class="nav-label">Календарь</span>
         </div>
+        <a class="nav-item nav-game" href="./piano.html">
+            <span class="nav-icon" aria-hidden="true">🎹</span>
+            <span class="nav-label">Игра</span>
+        </a>
     </nav>
 
     <!-- ── Toast ─────────────────────────── -->
@@ -1695,7 +1704,7 @@
         }
 
         document.getElementById('bottomNav').addEventListener('click', (e) => {
-            const navItem = e.target.closest('.nav-item');
+            const navItem = e.target.closest('.nav-item[data-tab]');
             if (!navItem) return;
             switchTab(navItem.dataset.tab);
         });
